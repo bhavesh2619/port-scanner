@@ -1,110 +1,52 @@
-# TCP Port Scanner
+# Port Scanner
 
-A simple Python project that scans a target host for open TCP ports using socket connections and worker threads.
-
-This project is designed as a beginner-to-intermediate networking exercise. It demonstrates basic port scanning, host resolution, multithreading with a queue, timeout handling, and logging scan results to a file.
+A simple TCP port scanner tool written in Python that scans a target host for open ports.
 
 ## Features
 
-- Scan a single host by IP address or domain name
-- Scan any user-defined port range
-- Use multiple threads for faster scanning
-- Detect and report open, closed, and timeout results
-- Print live results in the terminal
-- Save scan details to `scan_results.txt`
-- Handle invalid input and common network errors gracefully
+- **TCP Port Scanning**: Performs TCP connect scans against specified port ranges
+- **Multi-threaded**: Uses threading for faster scanning (default 100 threads)
+- **Detailed Logging**: Saves scan results to `scan_results.txt`
+- **Port Status Detection**: Identifies OPEN, CLOSED, TIMEOUT, and ERROR states
+- **Customizable**: Adjustable timeout, thread count, and port ranges
 
 ## Requirements
 
-- Python 3
-- Standard library modules only:
-	- `socket`
-	- `threading`
-	- `queue`
-	- `datetime`
+- Python 3.x
+- No external dependencies (uses standard library only)
 
-No external packages are required.
+## Usage
 
-## Project Files
-
-- `port_scanner.py` - main scanner script
-- `scan_results.txt` - output log file created or updated after a scan
-
-## How It Works
-
-1. The program asks for a target host.
-2. It asks for a start port and end port.
-3. The host is resolved to an IP address.
-4. A queue is filled with all ports in the selected range.
-5. Worker threads attempt TCP connections to each port.
-6. Results are printed to the console and stored in a log file.
-7. A scan summary is displayed at the end.
-
-## Run The Scanner
+Run the scanner:
 
 ```bash
-python3 port_scanner.py
+python port_scanner.py
 ```
 
-You will be prompted to enter:
+When prompted, enter:
+- **Target host**: IP address or domain name (e.g., `192.168.1.1` or `example.com`)
+- **Start port**: Beginning port number (1-65535)
+- **End port**: Ending port number (1-65535)
 
-- Target host
-- Start port
-- End port
-
-## Example
-
-Example input:
-
-```text
-Enter target host (IP/domain): scanme.nmap.org
-Enter start port: 1
-Enter end port: 100
+Example:
+```
+Enter target host (IP/domain): 192.168.1.1
+Enter start port: 20
+Enter end port: 80
 ```
 
-Example console output:
+## Output
 
-```text
-TCP Port Scanner
-------------------------------------------------------------
-Resolving host: scanme.nmap.org
-Scanning target: scanme.nmap.org (45.33.32.156)
-Port range: 1-100
-Port 22    OPEN
-Port 80    OPEN
+- **Console**: Real-time display of port scan results
+- **Log file**: Detailed results saved to `scan_results.txt`
 
-------------------------------------------------------------
-Scan summary
-Completed at: 2026-03-15 06:23:16
-OPEN ports: 22, 80
-TIMEOUT ports: None
-Results saved to: scan_results.txt
-Scan completed
-```
+## Configuration
 
-## Log File
+Edit the constants in `port_scanner.py` to customize:
+- `DEFAULT_TIMEOUT_SECONDS`: Timeout for each port (default: 1.0 seconds)
+- `DEFAULT_THREAD_COUNT`: Number of scanning threads (default: 100)
+- `LOG_FILE`: Output log file name (default: `scan_results.txt`)
 
-Each scan appends a timestamped report to `scan_results.txt`, including:
+## Disclaimer
 
-- Scan start and end time
-- Target host and resolved IP
-- Port range
-- Open ports
-- Timeout ports
-- Detailed result for every scanned port
-
-## Error Handling
-
-The scanner includes basic handling for:
-
-- Invalid hostnames or failed DNS resolution
-- Invalid port values
-- Socket timeouts
-- General network-related errors
-- Keyboard interruption during a scan
-
-## Notes
-
-- This tool performs a TCP connect scan.
-- It scans one host at a time.
-- It is intended for learning and local or authorized testing.# syntecxhub_port_scanner
+Use this tool only on systems you own or have explicit permission to scan. Unauthorized port scanning may be illegal.
